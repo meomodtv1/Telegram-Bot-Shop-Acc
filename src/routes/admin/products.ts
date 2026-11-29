@@ -48,10 +48,7 @@ productRoutes.get('/', async (c) => {
     params.push(status)
   }
 
-  let whereClause = ''
-  if (conditions.length > 0) {
-    whereClause = 'WHERE ' + conditions.join(' AND ')
-  }
+  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : ''
 
   // Count total
   const countSql = `SELECT COUNT(*) as total FROM products p ${whereClause}`
@@ -102,13 +99,8 @@ productRoutes.post('/import', async (c) => {
 
   // Verify category exists
   const category = await c.env.DB.prepare(
-    'SELECT id, name, price, emoji FROM product_types WHERE id = ?'
-  ).bind(category_id).first<{
-    id: number
-    name: string
-    price: number
-    emoji: string | null
-  }>()
+    'SELECT id FROM product_types WHERE id = ?'
+  ).bind(category_id).first<Pick<DbProductType, 'id'>>()
 
   if (!category) {
     return c.json(
@@ -200,16 +192,6 @@ productRoutes.post('/import', async (c) => {
         'SELECT telegram_id FROM users WHERE is_active = 1'
       ).all<{ telegram_id: string }>()
 
-      const notificationText =
-        `📢 THÔNG BÁO CẬP NHẬT KHO HÀNG\n\n` +
-        `NIEM DINH STORE vừa cập nhật sản phẩm mới. Quý khách có thể truy cập cửa hàng để tham khảo và lựa chọn.\n\n` +
-        `📦 THÔNG TIN SẢN PHẨM\n` +
-        `${category.emoji || '📦'} Danh mục: ${category.name}\n` +
-        `💰 Giá bán: ${Number(category.price).toLocaleString('vi-VN')}đ\n` +
-        `📊 Số lượng mới: ${imported} sản phẩm\n\n` +
-        `🛒 NIEM DINH STORE\n` +
-        `Cảm ơn quý khách đã tin tưởng và đồng hành cùng chúng tôi!`
-
       for (const user of users.results ?? []) {
         try {
           const response = await fetch(
@@ -219,7 +201,7 @@ productRoutes.post('/import', async (c) => {
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 chat_id: user.telegram_id,
-                text: notificationText,
+                text: `📦 Shop vừa cập nhật ${imported} sản phẩm mới. Hãy vào bot để xem nhé!`,
               }),
             }
           )
