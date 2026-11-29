@@ -50,7 +50,7 @@ productRoutes.get('/', async (c) => {
 
   let whereClause = ''
   if (conditions.length > 0) {
-    whereClause = 'WHERE ' + conditions.join(' AND ')
+  whereClause = 'WHERE ' + conditions.join(' AND ')
   }
 
   // Count total
