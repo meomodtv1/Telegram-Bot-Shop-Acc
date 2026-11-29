@@ -48,7 +48,10 @@ productRoutes.get('/', async (c) => {
     params.push(status)
   }
 
-  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : ''
+  const whereClause =
+  conditions.length > 0
+    ? `WHERE ${conditions.join(' AND ')}`
+    : ''
 
   // Count total
   const countSql = `SELECT COUNT(*) as total FROM products p ${whereClause}`
