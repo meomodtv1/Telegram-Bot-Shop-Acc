@@ -202,12 +202,12 @@ productRoutes.post('/import', async (c) => {
               body: JSON.stringify({
                 chat_id: user.telegram_id,
                 text: `🔥 CÓ HÀNG MỚI VỀ! 🔥
-               ━━━━━━━━━━━━━━━━━━
+                 ━━━━━━━━━━━━━━━━━━
                 📁 Danh mục: Acc Clone
                 🎮 Sản phẩm: Kim Cương TCXH
                 🔢 Số lượng: ${imported}sản phẩm đã được cập nhật!
 
-              👉 Nhấn nút Mở Shop bên dưới để vào mua ngay!`,
+               👉 Nhấn nút Mở Shop bên dưới để vào mua ngay!`,
               }),
             }
           )
