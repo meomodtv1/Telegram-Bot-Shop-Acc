@@ -69,22 +69,9 @@ export async function handleStart(
       `🏪 <b>${shopName}</b>`,
       '',
       `Xin chào <b>${displayName}</b>! 👋`,
-      'Chào mừng bạn đến với hệ thống giao dịch tự động của shop.',
-      '',
-      '━━━━━━━━━━━━━━━━━━',
-      '💼 <b>TRUNG TÂM DỊCH VỤ</b>',
-      '🛒  Mua tài khoản nhanh chóng',
-      '💳  Nạp tiền tiện lợi',
-      '📦  Giao hàng tự động (nếu sản phẩm hỗ trợ)',
-      '📋  Theo dõi lịch sử giao dịch',
-      '━━━━━━━━━━━━━━━━━━',
-      '',
-      `💰 Số dư hiện tại: <b>${formatCurrency(balance)}</b>`,
-      '',
-      '📌 Vui lòng chọn chức năng tại menu bên dưới để bắt đầu.',
-      '🛡️ Cần hỗ trợ? Chọn <b>Liên hệ Admin</b>.',
-      '',
-      '✨ Cảm ơn bạn đã tin tưởng và sử dụng dịch vụ!',
+      `💰 Số dư: <b>${formatCurrency(balance)}</b>`,
+      // '',
+      // '📌 Chọn chức năng bên dưới để bắt đầu:',
     ].join('\n')
 
     // 1. Welcome + reply keyboard sticky (4 nút dưới khung chat)
@@ -104,7 +91,6 @@ export async function handleStart(
         [
           { text: '📜 Lịch sử', callback_data: 'hist' },
           { text: '👤 Số dư', callback_data: 'acc' },
-          { text: '📞 Liên hệ Admin', callback_data: 'contact' },
         ],
       ]),
     })
